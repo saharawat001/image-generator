@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Leetcode Metrix App </title>
+   <!--  linking font awesoms of icons -->
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+   <link rel="stylesheet" href="AIimageGenerator.css">
+   <script src="https://cdn.jsdelivr.net/npm/@huggingface/inference"></script>
+
+</head>
+
+<body>
+
+   <div class="container ">
+      <!-- header seaction -->
+      <header class="header">
+         <div class="uppersection">
+            <div class="logo">
+               <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+            <h1>AI image Generator</h1>
+         </div>
+         <button class="moonbutton">
+            <i class="fa-solid fa-moon"></i>
+         </button>
+      </header>
+
+      <div class="main-contant">
+
+         <form action="#" class="prompt-form">
+            <div class="prompt-container">
+               <textarea class="prompt-input" placeholder="Describr your imagination in detail" required autofocus></textarea>
+               <button class="prompt-button">
+                  <i class="fa-solid fa-dice"></i>
+               </button>
+            </div>
+
+            <div class="prompt_action">
+               <div class="select-wrap">
+                  <select class="custom select" required>
+                     <option value="" selected disabled>Select Mode</option>
+                     <option value="black-forest-labs/FLUX.1-dev">FLUX.1-dev</option>
+                     <option value="black-forest-labs/FLUX.1-schnell">FLUX.1-schnell</option>
+                     <option value="stabilityai/stable-diffusion-x1-base-1.0">Stable diffusion XL</option>
+                     <option value="runwayml/stable-diffusion-v1-5">Stable Diffusion v1.5</option>
+                     <option value="prompthero/openjourneey">open journey</option>
+                  </select>
+               </div>
+
+               <div class="select-wrap">
+                  <select class="custom select" required>
+                     <option value="" selected disabled>image count</option>
+                     <option value="1">Image 1</option>
+                     <option value="2">Image 2</option>
+                     <option value="3">Image 3</option>
+                     <option value="4">Image 4</option>
+                  </select>
+               </div>
+
+               <div class="select-wrap">
+                  <select class="custom select" required>
+                     <option value="" selected disabled>Aspect Ratio</option>
+                     <option value="1/1">Square (1:1)</option>
+                     <option value="16/9">Landscape (16:9)</option>
+                     <option value="9/16">Portrait (9:16)</option>
+                  </select>
+               </div>
+
+               <button type="submit" class="generate-button">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i>
+               </button>
+            </div>
+         </form>
+
+         <!-- Image Gallery Section -->
+         <div class="image-gallery"></div>
+      </div>
+   </div>
+
+   <script src="AIimageGenerator.js"></script>
+</body>
+
+</html>

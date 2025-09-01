@@ -1,0 +1,364 @@
+ /* importing Google Font Inter   */
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+
+:root {
+  --color-primary: #5C56E1;
+  --color-primary-dark: #5b21b6;
+  --color-accent: #8B5CF6;
+  --color-card: #FFFFFF;
+  --color-input: #F1F1FF;
+  --color-text: #09090E;
+  --color-placeholder: #5C5A87;
+  --color-border: #D4D4ED;
+  --color-gradient: linear-gradient(135deg, #5C56E1, #8B5CF6);
+}
+/* Reset and base styles */
+/* Default Dark Theme (already in your code) */
+body {
+  background: linear-gradient(to right, #141e30, #243b55);
+  color: #fff;
+  transition: all 0.4s ease;
+}
+
+/* Light Theme */
+body.light-mode {
+  background: #f5f5f5;
+  color: #222;
+}
+
+body.light-mode .container {
+  background: #ffffff;
+  color: #222;
+}
+
+body.light-mode textarea,
+body.light-mode select {
+  background: #eaeaea;
+  color: #222;
+}
+
+body.light-mode .generate-button,
+body.light-mode .prompt-button,
+body.light-mode .moonbutton {
+  background: #222;
+  color: #fff;
+}
+
+body.light-mode .generate-button:hover,
+body.light-mode .prompt-button:hover,
+body.light-mode .moonbutton:hover {
+  background: #444;
+}
+
+
+body {
+  background: linear-gradient(135deg, #141e30, #243b55);
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+/* Default container (dark theme) */
+.container {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 2rem;
+  border-radius: 20px;
+  background: #1f2937;
+  box-shadow: 0 8px 20px rgba(0, 255, 255, 0.2);
+  transition: all 0.4s ease;
+}
+
+/* Hover glow in dark mode */
+.container:hover {
+  box-shadow: 0 12px 30px rgba(0, 255, 255, 0.4);
+}
+
+/* Light theme container */
+body.light-mode .container {
+  background: #ffffff;
+  color: #222;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Hover shadow in light mode → only black */
+body.light-mode .container:hover {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+
+/* Container */
+.container {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 1.2rem;
+  padding: 2rem;
+  width: 100%;
+  max-width: 850px;
+  height: 50vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  overflow: auto;
+  perspective: 1000px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.uppersection {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.header h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.logo i {
+  font-size: 1.6rem;
+  color: #ffae00;
+}
+
+/* Moon button */
+.moonbutton {
+  background: transparent;
+  border: 2px solid #fff;
+  color: #fff;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.moonbutton:hover {
+  background: #ffae00;
+  color: #141e30;
+  transform: rotate(20deg);
+}
+
+/* Form */
+.prompt-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  flex: 1;
+  justify-content: center;
+}
+
+.prompt-container {
+  position: relative;   
+  display: flex;
+}
+
+.prompt-input {
+  width: 100%;
+  min-height: 150px;
+  padding: 1rem;
+  padding-right: 3rem;   
+  border-radius: 0.8rem;
+  border: none;
+  outline: none;
+  resize: none;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+/* Dice button inside textarea */
+.prompt-button {
+  position: absolute;
+  bottom: 12px;      
+  right: 12px;      
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #ffae00;
+  color: #141e30;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.prompt-button:hover {
+  background: #ffcc33;
+  transform: scale(1.1);
+}
+
+
+/* Selects */
+.prompt_action {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.select-wrap {
+  flex: 1;
+  min-width: 150px;
+}
+
+/* Select box */
+select {
+  width: 100%;
+  padding: 0.7rem;
+  border-radius: 0.6rem;
+  border: none;
+  outline: none;
+  background: #243b55;         
+  color: #fff;                  
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  appearance: none;            
+}
+
+/* On hover */
+select:hover {
+  background: #2f4a6d;
+}
+
+/* Options dropdown */
+select option {
+  background: #243b55;          
+  color: #fff;
+  padding: 0.6rem;
+}
+
+
+/* Generate button */
+.generate-button {
+  background: #ffae00;
+  border: none;
+  padding: 1rem 1.6rem;
+  border-radius: 0.8rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #141e30;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.generate-button:hover {
+  background: #ffcc33;
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 5px 15px rgba(255, 174, 0, 0.4);
+}
+/* Image Gallery */
+/* Image Gallery */
+.image-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* bigger columns */
+  gap: 1.2rem;
+  margin-top: 1rem;
+  flex-shrink: 0;
+}
+
+.image-gallery img {
+  width: 100%;
+  height: 220px;   /* increased height */
+  object-fit: cover;
+  border-radius: 1rem;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.image-gallery img:hover {
+  transform: scale(1.07);
+  box-shadow: 0 10px 25px rgba(255,174,0,0.6);
+}
+
+/* Image container with loader */
+.image-box {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #2f4a6d; /* fallback bg before image loads */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Loader spinner */
+.loader {
+  border: 4px solid rgba(255,255,255,0.3);
+  border-top: 4px solid #00c3ff;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Generated image */
+.image-box img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 1rem;
+  display: none; /* hidden until loaded */
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    height: auto;                 
+    padding: 1.5rem;
+  }
+
+  .prompt_action {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .generate-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .prompt-container {
+    flex-direction: column;
+  }
+
+  .prompt-button {
+    width: 100%;
+  }
+}
